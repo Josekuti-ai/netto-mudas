@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netto Mudas Premium - Orcamento</title>
+    <style>
+        :root {
+            --color-primary: #1B5E20;
+            --color-secondary: #D4AF37;
+            --color-accent: #008B8B;
+            --color-bg: #F5F5DC;
+            --color-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5dc 0%, #e8e8d8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-light);
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(27, 94, 32, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: var(--color-light);
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 4px solid var(--color-secondary);
+        }
+
+        .logo-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .header-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--color-secondary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .featured-section {
+            padding: 40px 30px;
+            background: #fafaf0;
+            border-bottom: 2px solid #e8e8d8;
+        }
+
+        .featured-title {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: 22px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .product-card {
+            background: var(--color-light);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--color-secondary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1B5E20 0%, #008B8B 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-light);
+            font-size: 60px;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 18px;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .accent-text {
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section-title {
+            color: var(--color-primary);
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-left: 4px solid var(--color-secondary);
+            padding-left: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-primary);
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #d0d0c0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: #fafaf0;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            background: var(--color-light);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.05) 0%, rgba(0, 139, 139, 0.05) 100%);
+            border-left: 4px solid var(--color-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: var(--color-light);
+            border: 2px solid transparent;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 94, 32, 0.3);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-reset:hover {
+            background: rgba(27, 94, 32, 0.05);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--color-light);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20BA5A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--color-light);
+            margin: 10% auto;
+            padding: 40px 30px;
+            border: 2px solid var(--color-secondary);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            color: var(--color-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-message {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .modal-highlight {
+            color: var(--color-secondary);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-buttons button {
+            flex: 0 1 auto;
+            min-width: 150px;
+        }
+
+        .footer {
+            background: var(--color-primary);
+            color: var(--color-light);
+            padding: 25px 30px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 3px solid var(--color-secondary);
+        }
+
+        .footer-contact {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .footer-info {
+            opacity: 0.9;
+            font-size: 12px;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .catalog-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .catalog-title {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .catalog-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                min-width: 100%;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .logo-title {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .featured-section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-title">NETTO MUDAS PREMIUM</div>
+            <div class="header-divider"></div>
+            <div class="logo-subtitle">Capital Nacional das Mudas - Herculandia - SP</div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(27, 94, 32, 0.08) 0%, rgba(0, 139, 139, 0.08) 100%); padding: 30px; border-bottom: 1px solid #e8e8d8;">
+            <h2 style="color: #1B5E20; font-size: 20px; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Nossa Historia</h2>
+            <p style="color: #333; line-height: 1.8; font-size: 14px; margin: 0;">
+                Ha <strong>mais de 4 anos consolidados no mercado</strong>, a Netto Mudas Premium eh referencia em excelencia na producao e comercializacao de mudas frutifera e ornamentais em Herculandia. Trabalhamos com rigor, paixao e compromisso com a qualidade, oferecendo apenas as melhores variedades para nossos clientes exigentes. Nossa missao eh levar plantas premium para paisagistas, produtores e entusiastas que entendem que qualidade eh um investimento.
+            </p>
+        </div>
+
+        <div class="featured-section">
+            <div class="featured-title">Destaques Premium</div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🌱</div>
+                    <div class="product-info">
+                        <div class="product-name">Muda de Oliveira</div>
+                        <div class="product-desc">
+                            Variedades selecionadas para clima tropical. <span class="accent-text">Qualidade Premium</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🌴</div>
+                    <div class="product-info">
+                        <div class="product-name">Muda de Tamareira</div>
+                        <div class="product-desc">
+                            Elegancia e resistencia. <span class="accent-text">Excelencia Garantida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <strong>Bem-vindo!</strong><br>
+                Trabalhamos com mais de <strong>80 variedades de mudas frutifera, palmeiras, framboesas e plantas ornamentais</strong>. Preencha o formulario abaixo e nossa equipe preparara um orcamento personalizado para voce.
+            </div>
+
+            <div class="section-title">Catalogo Completo de Mudas</div>
+            
+            <div class="catalog-grid">
+                <div class="catalog-item">
+                    <div class="catalog-title">Mudas Citricas</div>
+                    <div class="catalog-text">
+                        Tangerina Ponkan, Tangerina Belca, Tangerina Cravo, Tangerina Decopon, Tangerina Muricote, Tangerina Kinkan, Laranja Pera Rio, Laranja Pera Natal, Laranja Bahia, Laranja Baianinha, Limao Taiti, Limao Siciliano
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Mangas</div>
+                    <div class="catalog-text">
+                        Manga Bourbom, Manga Espada, Manga Hadem, Manga Keitt, Manga Tommy Atkins, Manga Palmer, Manga Maca, Manga Manteiga, Manga Extrema
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Coqueiros</div>
+                    <div class="catalog-text">
+                        Coco Anao, Coco Hibrido, Coco Praiamo
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Frutas Diversas</div>
+                    <div class="catalog-text">
+                        Abacate Quintal, Abacate Manteiga, Abacate Avocado, Abacate Geada, Ameixa Nespera, Ameixa Roxa, Acerola Doce, Bacupari, Cacao, Cupuacu, Caju Amarelo, Caju Vermelho
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Framboesa</div>
+                    <div class="catalog-text">
+                        Fruta do Conde, Fruta Pao, Figo Roxo, Figo Verde, Goiaba Amarela, Goiaba Branca, Goiaba Vermelha, Jabuticaba Hibrida, Jabuticaba Sabara, Jambo Amarelo, Mamao Papaia, Maracuja Doce
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Roma</div>
+                    <div class="catalog-text">
+                        Rombutan, Seriguela, Sapoti, Tamarindo, Umbu, Uvaia, Uva Italia, Uva Niagara Rosa, Uva Niagara Branca, Uva Moscatel, Uva sem Semente, Uva Rubi
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Palmeiras</div>
+                    <div class="catalog-text">
+                        Palmeira Imperial, Palmeira Real, Palmeira Seafortia, Palmeira Jeriva, Palmeira Guariroba, Palmeira Rabo de Raposa, Palmeira Bismarck Azul
+                    </div>
+                </div>
+
+                <div class="catalog-item">
+                    <div class="catalog-title">Plantas Nativas</div>
+                    <div class="catalog-text">
+                        Ype Roxo, Ype Amarelo, Ype Branco, Ype Rosa, Pau Brasil, Pau Ferro, Pau d'alho, Inga, Painera, Mogno, Angerlim, Jatoba
+                    </div>
+                </div>
+            </div>
+
+            <form id="budgetForm">
+                <div class="section-title">Informacoes Pessoais</div>
+
+                <div class="form-group">
+                    <label for="clientName">* Nome Completo</label>
+                    <input type="text" id="clientName" name="clientName" placeholder="Seu nome" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientState">* Estado</label>
+                        <select id="clientState" name="clientState" required>
+                            <option value="">Selecione o estado</option>
+                            <option value="SP">Sao Paulo</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PR">Parana</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="BA">Bahia</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientCity">* Cidade</label>
+                        <input type="text" id="clientCity" name="clientCity" placeholder="Sua cidade" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientEmail">* Email</label>
+                        <input type="email" id="clientEmail" name="clientEmail" placeholder="seu.email@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPhone">* Telefone/WhatsApp</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" placeholder="(14) 99999-9999" required>
+                    </div>
+                </div>
+
+                <div class="section-title">Dados Fiscais</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="documentType">* Tipo de Documento</label>
+                        <select id="documentType" name="documentType" required>
+                            <option value="">Selecione</option>
+                            <option value="CPF">CPF - Pessoa Fisica</option>
+                            <option value="CNPJ">CNPJ - Pessoa Juridica</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="document">* CPF/CNPJ</label>
+                        <input type="text" id="document" name="document" placeholder="000.000.000-00" required>
+                    </div>
+                </div>
+
+                <div class="section-title">Detalhes do Pedido</div>
+
+                <div class="info-box">
+                    <strong>Dica:</strong> Voce pode solicitar multiplas variedades. Ex: "10 mudas de Oliveira, 15 mudas de Tamareira, 5 mudas de Mangueira..."
+                </div>
+
+                <div class="form-group form-row-full">
+                    <label for="productQuantity">* Mudas Solicitadas (Descricao e Quantidade)</label>
+                    <textarea id="productQuantity" name="productQuantity" placeholder="Ex: 10 mudas de Oliveira, 15 mudas de Tamareira..." required></textarea>
+                </div>
+
+                <div class="section-title">Observacoes Adicionais</div>
+
+                <div class="form-group form-row-full">
+                    <label for="observations">Informacoes Complementares (opcional)</label>
+                    <textarea id="observations" name="observations" placeholder="Local de entrega, data desejada, preferencias especiais..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="reset" class="btn-reset">Limpar</button>
+                    <button type="button" class="btn-submit" onclick="submitForm()">Enviar Solicitacao</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <div class="footer-contact">
+                Jose Netto | WhatsApp: (14) 99739-8584
+            </div>
+            <div class="footer-info">
+                Copyright 2025 Netto Mudas Premium - Herculandia - SP | Mais de 4 anos consolidados | Mais de 80 variedades de mudas
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Solicitacao Recebida!</div>
+            <div class="modal-message">
+                Obrigado, <span id="modalClientName"></span>!<br><br>
+                Sua solicitacao foi recebida com sucesso.<br><br>
+                <span class="modal-highlight">O orcamento sera enviado em instantes!</span>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-whatsapp" onclick="redirectWhatsApp()">
+                    Conversar no WhatsApp
+                </button>
+                <button class="btn-submit" onclick="closeModal()">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatPhoneForWhatsApp(phone) {
+            return phone.replace(/\D/g, '');
+        }
+
+        document.getElementById('document').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            const docType = document.getElementById('documentType').value;
+
+            if (docType === 'CPF' && value.length <= 11) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/g, '$1.$2.$3-$4');
+            } else if (docType === 'CNPJ' && value.length <= 14) {
+                value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/g, '$1.$2.$3/$4-$5');
+            }
+
+            e.target.value = value;
+        });
+
+        document.getElementById('clientPhone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/(\d{2})(\d{4,5})(\d{4})/g, '($1) $2-$3');
+            }
+            e.target.value = value;
+        });
+
+        function submitForm() {
+            const form = document.getElementById('budgetForm');
+
+            if (!form.checkValidity()) {
+                alert('Por favor, preencha todos os campos obrigatorios (marcados com *)');
+                return;
+            }
+
+            const clientName = document.getElementById('clientName').value;
+            const clientState = document.getElementById('clientState').value;
+            const clientCity = document.getElementById('clientCity').value;
+            const clientEmail = document.getElementById('clientEmail').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            const documentType = document.getElementById('documentType').value;
+            const documentValue = document.getElementById('document').value;
+            const productQuantity = document.getElementById('productQuantity').value;
+            const observations = document.getElementById('observations').value;
+
+            document.getElementById('modalClientName').textContent = clientName.split(' ')[0];
+            document.getElementById('successModal').style.display = 'block';
+
+            window.formData = {
+                clientName,
+                clientState,
+                clientCity,
+                clientEmail,
+                clientPhone,
+                documentType,
+                documentValue,
+                productQuantity,
+                observations
+            };
+        }
+
+        function redirectWhatsApp() {
+            const data = window.formData;
+
+            const message = 'NOVO ORCAMENTO - NETTO MUDAS PREMIUM\n\n' +
+                'Cliente: ' + data.clientName + '\n' +
+                'Localizacao: ' + data.clientCity + ' - ' + data.clientState + '\n' +
+                'Email: ' + data.clientEmail + '\n' +
+                'Telefone: ' + data.clientPhone + '\n' +
+                'Documento: ' + data.documentValue + '\n\n' +
+                'MUDAS SOLICITADAS:\n' +
+                data.productQuantity + '\n\n' +
+                'Observacoes:\n' +
+                (data.observations || 'Nenhuma') + '\n\n' +
+                'Enviado via Netto Mudas Premium';
+
+            const whatsappPhone = '5514997398584';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = 'https://api.whatsapp.com/send?phone=' + whatsappPhone + '&text=' + encodedMessage;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('budgetForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
